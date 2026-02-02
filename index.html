@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cotizador de limpieza de casa</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card">
+        <header class="card__header">
+          <p class="eyebrow">Limpieza de casa</p>
+          <h1>Cotizador rápido</h1>
+          <p class="subtitle">
+            Calcula el valor de tu servicio en segundos. Cada 10 m² suma $10.000 CLP.
+          </p>
+        </header>
+
+        <form class="quote" id="quote-form">
+          <div class="field">
+            <label for="area">Metros cuadrados a limpiar</label>
+            <div class="input-with-addon">
+              <input
+                type="number"
+                id="area"
+                name="area"
+                min="0"
+                step="1"
+                placeholder="Ej: 45"
+                required
+              />
+              <span class="addon">m²</span>
+            </div>
+            <p class="hint">Se cobra por tramos de 10 m² (ej: 1 a 10 m² = $10.000).</p>
+          </div>
+
+          <div class="extras">
+            <h2>Adicionales</h2>
+            <div class="extras__grid">
+              <label class="checkbox">
+                <input type="checkbox" name="extras" value="ventanas" />
+                <span>
+                  Limpieza de ventanas
+                  <strong>$8.000</strong>
+                </span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" name="extras" value="horno" />
+                <span>
+                  Limpieza de horno
+                  <strong>$6.000</strong>
+                </span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" name="extras" value="refrigerador" />
+                <span>
+                  Limpieza de refrigerador
+                  <strong>$6.000</strong>
+                </span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" name="extras" value="alfombras" />
+                <span>
+                  Lavado de alfombras
+                  <strong>$12.000</strong>
+                </span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" name="extras" value="banos" />
+                <span>
+                  Desinfección profunda de baños
+                  <strong>$9.000</strong>
+                </span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" name="extras" value="jardin" />
+                <span>
+                  Orden y limpieza de terraza/jardín
+                  <strong>$10.000</strong>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="summary" aria-live="polite">
+            <div>
+              <p class="summary__label">Costo base</p>
+              <p class="summary__value" id="base-cost">$0</p>
+              <p class="summary__detail" id="base-detail">Ingresa los m² para calcular.</p>
+            </div>
+            <div>
+              <p class="summary__label">Adicionales</p>
+              <p class="summary__value" id="extras-cost">$0</p>
+              <ul class="summary__list" id="extras-list"></ul>
+            </div>
+            <div class="summary__total">
+              <p>Total estimado</p>
+              <p id="total-cost">$0</p>
+            </div>
+          </div>
+
+          <div class="cta">
+            <button type="button" id="copy-summary">Copiar cotización</button>
+            <p id="copy-feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+
+      <section class="info">
+        <h2>¿Cómo funciona?</h2>
+        <ul>
+          <li>Se cobra $10.000 CLP por cada 10 m² (o fracción).</li>
+          <li>Selecciona los adicionales que necesites.</li>
+          <li>El total es una estimación. Puedes ajustar precios cuando quieras.</li>
+        </ul>
+        <p class="note">
+          Inserta este bloque en WordPress usando un widget HTML personalizado.
+        </p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
